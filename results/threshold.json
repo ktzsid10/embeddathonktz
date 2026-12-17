@@ -1,0 +1,7 @@
+{
+  "threshold": 0.05,
+  "tuned_on": "dev + oob_dev split",
+  "target_precision": 0.85,
+  "policy": "B: margin < 0.05",
+  "f1": 0.7439613526570048
+}

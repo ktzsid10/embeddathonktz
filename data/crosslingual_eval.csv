@@ -1,0 +1,41 @@
+orig_id,crop,query_type,lang,translated_query,orig_query_en,translation_note
+test_001,Wheat,Plant Protection,hi,गेहूं की फसल में पीले पत्ते आने का उपचार,Wheat yellow leaf treatment,machine-translated at build time; spot-check before submission
+test_002,Paddy (Dhan),Nutrient Management,hi,धान की नर्सरी में खाद की मात्रा,How much fertilizer in paddy nursery,machine-translated at build time; spot-check before submission
+test_003,Mustard,Plant Protection,hi,सरसों में माहू कीट का नियंत्रण,Control of aphids in mustard,machine-translated at build time; spot-check before submission
+test_004,Tomato,Plant Protection,hi,टमाटर में झुलसा रोग की दवा,Medicine for tomato blight disease,machine-translated at build time; spot-check before submission
+test_005,Chillies,Plant Protection,hi,मिर्च की फसल में थ्रिप्स का नियंत्रण,Control of thrips in chilli crop,machine-translated at build time; spot-check before submission
+test_006,Bengal Gram (Gram/Chick Pea/Kabuli/Chana),Plant Protection,hi,चना में इल्ली कीट प्रबंधन,Pod borer management in chickpea,machine-translated at build time; spot-check before submission
+test_007,Groundnut (pea nut/mung phalli),Nutrient Management,hi,मूंगफली में जिंक की कमी का उपचार,Zinc deficiency treatment in groundnut,machine-translated at build time; spot-check before submission
+test_008,Cotton (Kapas),Plant Protection,hi,कपास में गुलाबी इल्ली का नियंत्रण,Pink bollworm control in cotton,machine-translated at build time; spot-check before submission
+test_009,Soybean (bhat),Plant Protection,hi,सोयाबीन में तना मक्खी का प्रबंधन,Stem fly management in soybean,machine-translated at build time; spot-check before submission
+test_010,Mango,Plant Protection,hi,आम में भुनगा कीट का नियंत्रण,Mango hopper control,machine-translated at build time; spot-check before submission
+test_011,Wheat,Plant Protection,ta,கோதுமை பயிரில் மஞ்சள் இலை நோய் தீர்வு,Wheat yellow leaf disease solution,machine-translated at build time; spot-check before submission
+test_012,Paddy (Dhan),Nutrient Management,ta,நெல் நிர்சரியில் உரம் அளவை,How much fertilizer in paddy nursery,machine-translated at build time; spot-check before submission
+test_013,Mustard,Plant Protection,ta,கடுகு பயிரில் பூச்சி கட்டுப்பாடு,Pest control in mustard crop,machine-translated at build time; spot-check before submission
+test_014,Tomato,Plant Protection,ta,தக்காளி பயிரில் இலைச் சுருங்கல் நோய்,Tomato leaf curl disease,machine-translated at build time; spot-check before submission
+test_015,Chillies,Plant Protection,ta,மிளகாய் பயிரில் த்ரிப்ஸ் கட்டுப்பாடு,Thrips control in chilli crop,machine-translated at build time; spot-check before submission
+test_016,Bengal Gram (Gram/Chick Pea/Kabuli/Chana),Plant Protection,ta,கடலை பயிரில் கொம்பு பூச்சி நிர்வாகம்,Pod borer management in chickpea,machine-translated at build time; spot-check before submission
+test_017,Groundnut (pea nut/mung phalli),Nutrient Management,ta,நிலக்கடலை பயிரில் சிங்கம் குறைபாடு العلاج,Zinc deficiency treatment in groundnut,machine-translated at build time; spot-check before submission
+test_018,Cotton (Kapas),Plant Protection,ta,பருத்தி பயிரில் இலைத் துண்முடியான் கட்டுப்பாடு,Leaf roller control in cotton,machine-translated at build time; spot-check before submission
+test_019,Soybean (bhat),Plant Protection,ta,சோயாபீன் பயிரில் தண்டு ஈ பூச்சி நிர்வாகம்,Stem fly management in soybean,machine-translated at build time; spot-check before submission
+test_020,Mango,Plant Protection,ta,மாம்பழ மரத்தில் மாம்பழ் பூச்சி கட்டுப்பாடு,Mango hopper control,machine-translated at build time; spot-check before submission
+test_021,Wheat,Plant Protection,gu,ગહૂં પાકમાં પીળા પાનના રોગનો ઉપચાર,Wheat yellow leaf disease treatment,machine-translated at build time; spot-check before submission
+test_022,Paddy (Dhan),Nutrient Management,gu,धान નર્સરી ખાતર ખાતર માત્રા,How much fertilizer in paddy nursery,machine-translated at build time; spot-check before submission
+test_023,Mustard,Plant Protection,gu,રાયડાના પાકમાં લીલા વેલી પાણી નિયંત્રણ,Aphid control in mustard crop,machine-translated at build time; spot-check before submission
+test_024,Tomato,Plant Protection,gu,ટામેટા પાકમાં પાન સૂકાઈ જવાનો રોગ,Tomato leaf drying disease,machine-translated at build time; spot-check before submission
+test_025,Chillies,Plant Protection,gu,મરચું પાકમાં થ્રિપ્સ નિયંત્રણ,Thrips control in chilli crop,machine-translated at build time; spot-check before submission
+test_026,Bengal Gram (Gram/Chick Pea/Kabuli/Chana),Plant Protection,gu,ચણાના પાકમાં ફળી ખાવો પદાર્થો નિયંત્રણ,Pod borer control in chickpea,machine-translated at build time; spot-check before submission
+test_027,Groundnut (pea nut/mung phalli),Nutrient Management,gu,મૂંગફળી પાકમાં જિંકની કમીનો ઉપચાર,Zinc deficiency treatment in groundnut,machine-translated at build time; spot-check before submission
+test_028,Cotton (Kapas),Plant Protection,gu,કપાસ પાકમાં ગુલાબી ચ antigu નિયંત્રણ,Pink bollworm control in cotton,machine-translated at build time; spot-check before submission
+test_029,Soybean (bhat),Plant Protection,gu,સોયાબીન પાકમાં સ્ટેમ ફ્લાય નિયંત્રણ,Stem fly management in soybean,machine-translated at build time; spot-check before submission
+test_030,Mango,Plant Protection,gu,કેરી પાકમાં હોપર નિયંત્રણ,Mango hopper control,machine-translated at build time; spot-check before submission
+test_031,Wheat,Plant Protection,or,ଗମା ପାକରେ ହଳଦିଆ ପତ୍ର ରୋଗ ଚିକିତ୍ସା,Wheat yellow leaf disease treatment,machine-translated at build time; spot-check before submission
+test_032,Paddy (Dhan),Nutrient Management,or,ଧାନ ନର୍ସରୀରେ ଖାଦ ପରିମାଣ,How much fertilizer in paddy nursery,machine-translated at build time; spot-check before submission
+test_033,Mustard,Plant Protection,or,ସରିସା ପାକରେ ପୋକା ନିଯନ୍ତ୍ରଣ,Pest control in mustard crop,machine-translated at build time; spot-check before submission
+test_034,Tomato,Plant Protection,or,ଟମାଟୋ ପାକରେ ପତ୍ର କୁଞ୍ଚିବା ରୋଗ,Tomato leaf curl disease,machine-translated at build time; spot-check before submission
+test_035,Chillies,Plant Protection,or,ଲଙ୍କା ପାକରେ ଥ୍ରିପ୍ସ ନିଯନ୍ତ୍ରଣ,Thrips control in chilli crop,machine-translated at build time; spot-check before submission
+test_036,Bengal Gram (Gram/Chick Pea/Kabuli/Chana),Plant Protection,or,ବୁଟ ପାକରେ କୋଳା ପୋକା ପରିଚାଳନା,Pod borer management in chickpea,machine-translated at build time; spot-check before submission
+test_037,Groundnut (pea nut/mung phalli),Nutrient Management,or,ଚିଆ ପାକରେ ଜିଙ୍କ କ୍ଷତି ଚିକିତ୍ସା,Zinc deficiency treatment in groundnut,machine-translated at build time; spot-check before submission
+test_038,Cotton (Kapas),Plant Protection,or,କପାସ ପାକରେ ପତ୍ର କୁଞ୍ଚିବା ପୋକା ନିଯନ୍ତ୍ରଣ,Leaf roller control in cotton,machine-translated at build time; spot-check before submission
+test_039,Soybean (bhat),Plant Protection,or,ସୋଯାବିନ ପାକରେ ସ୍ଟେମ ଫ୍ଲାଇ ନିଯନ୍ତ୍ରଣ,Stem fly management in soybean,machine-translated at build time; spot-check before submission
+test_040,Mango,Plant Protection,or,ଆମ୍ବ ଗଛରେ ବାତାସ ପୋକା ନିଯନ୍ତ୍ରଣ,Mango hopper control,machine-translated at build time; spot-check before submission
