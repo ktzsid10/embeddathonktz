@@ -13,4 +13,4 @@ These rules come from the competition. Breaking rule 1 means disqualification.
 7. Keep the README "Model calls" section in sync with the code. Every call goes through `embed_client.embed_texts` / `embed_queries`.
 8. The keyword baseline lives in `src/eval.py` only, behind `--baseline`. It must never be imported by the app.
 9. No fabricated numbers anywhere. Every metric in the README comes from `results/metrics.json`.
-10. Claude Code may be used to write code and draft eval queries at build time; say so in the README.
+10. Agent may be used to write code and draft eval queries at build time; say so in the README.
