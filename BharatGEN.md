@@ -1,4 +1,4 @@
-# Rules for Claude Code in this repo (BharatGen Embeddathon 2026)
+# Rules for Autonomous Agent in this repo (BharatGen Embeddathon 2026)
 
 These rules come from the competition. Breaking rule 1 means disqualification.
 
