@@ -13,8 +13,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install pytest numpy pandas httpx
-      - run: PYTHONPATH=. pytest tests/test_router_and_clean.py -q
+      - run: pip install pytest numpy pandas httpx fastapi python-multipart qdrant-client
+      - run: PYTHONPATH=. pytest tests/ -q
 
   frontend-build:
     runs-on: ubuntu-latest

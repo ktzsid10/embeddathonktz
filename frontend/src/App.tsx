@@ -8,8 +8,9 @@ import {
   type SearchResponse,
   type UmapPoint,
 } from "./api";
+import { OpsPanel } from "./OpsPanel";
 
-type Tab = "console" | "arena" | "waterfall" | "nebula";
+type Tab = "console" | "arena" | "waterfall" | "nebula" | "ops";
 
 const PRESETS = [
   "गेहूं में पीला रतुआ रोग",
@@ -29,22 +30,26 @@ function cropColor(crop: string) {
 export default function App() {
   const [tab, setTab] = useState<Tab>("console");
   const [query, setQuery] = useState(PRESETS[0]);
-  const [provider, setProvider] = useState("ollama_qwen3");
+  const [provider, setProvider] = useState("ollama_bge_m3");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [result, setResult] = useState<SearchResponse | null>(null);
   const [arena, setArena] = useState<ArenaResponse | null>(null);
   const [stages, setStages] = useState<{ stage: string; ms: number }[]>([]);
   const [points, setPoints] = useState<UmapPoint[]>([]);
-  const [marginThreshold, setMarginThreshold] = useState(0.05);
+  const [cosineFloor, setCosineFloor] = useState(0.53);
   const [enforceSpecificity, setEnforceSpecificity] = useState(true);
-  const [seasonFilter, setSeasonFilter] = useState("ALL");
+  const [cropFilter, setCropFilter] = useState("ALL");
   const [rot, setRot] = useState({ yaw: 0.55, pitch: 0.35 });
   const dragRef = useRef<{ x: number; y: number } | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const stopStreamRef = useRef<(() => void) | null>(null);
 
   useEffect(() => () => stopStreamRef.current?.(), []);
+
+  useEffect(() => {
+    if (result?.active_floor) setCosineFloor(result.active_floor);
+  }, [result?.active_floor]);
 
   useEffect(() => {
     if (tab === "nebula" && points.length === 0) {
@@ -59,8 +64,8 @@ export default function App() {
   const simulatedAbstain = useMemo(() => {
     if (!result) return false;
     const specBlock = enforceSpecificity && result.specificity_warning;
-    return result.hits.length === 0 || specBlock || result.crop_margin < marginThreshold;
-  }, [result, enforceSpecificity, marginThreshold]);
+    return result.hits.length === 0 || specBlock || result.top1_dense_cosine < cosineFloor;
+  }, [result, enforceSpecificity, cosineFloor]);
 
   const statePulse = useMemo(() => {
     const counts = new Map<string, number>();
@@ -87,7 +92,7 @@ export default function App() {
     const sinX = Math.sin(rot.pitch);
 
     const visible =
-      seasonFilter === "ALL" ? points : points.filter((p) => p.crop.toLowerCase().includes(seasonFilter.toLowerCase()));
+      cropFilter === "ALL" ? points : points.filter((p) => p.crop.toLowerCase().includes(cropFilter.toLowerCase()));
 
     for (const p of visible) {
       const x1 = p.x * cosY - p.z * sinY;
@@ -106,7 +111,7 @@ export default function App() {
       ctx.fill();
     }
     ctx.globalAlpha = 1;
-  }, [tab, points, rot, hitIds, seasonFilter]);
+  }, [tab, points, rot, hitIds, cropFilter]);
 
   async function execute(nextQuery = query) {
     setError(null);
@@ -148,10 +153,10 @@ export default function App() {
       <header className="topbar">
         <div className="brand">
           <span>KisanSetu v2</span>
-          <span className="pill">Qdrant RRF + 3D Nebula</span>
+          <span className="pill">Script-Aware Hybrid + Calibrated Gate</span>
         </div>
         <nav className="tabs">
-          {(["console", "arena", "waterfall", "nebula"] as Tab[]).map((t) => (
+          {(["console", "arena", "waterfall", "nebula", "ops"] as Tab[]).map((t) => (
             <button key={t} className={`tab ${tab === t ? "active" : ""}`} onClick={() => setTab(t)}>
               {t === "console"
                 ? "Agent Console"
@@ -159,43 +164,49 @@ export default function App() {
                   ? "Model Arena"
                   : t === "waterfall"
                     ? "Latency Waterfall"
-                    : "3D Nebula & Sim"}
+                    : t === "nebula"
+                      ? "3D Nebula & Sim"
+                      : "Ops & Benchmarks"}
             </button>
           ))}
         </nav>
       </header>
 
       <section className="panel">
-        <div className="controls">
-          <input
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            onKeyDown={(e) => e.key === "Enter" && execute()}
-            placeholder="Enter farmer query in Hindi, English, or Indic script..."
-          />
-          <select value={provider} onChange={(e) => setProvider(e.target.value)}>
-            <option value="ollama_qwen3">ollama_qwen3 (1024d)</option>
-            <option value="ollama_bge_m3">ollama_bge_m3 (1024d)</option>
-          </select>
-          <button className="primary" onClick={() => execute()} disabled={loading}>
-            {loading ? "Running..." : "Retrieve"}
-          </button>
-        </div>
+        {tab !== "ops" && (
+          <>
+            <div className="controls">
+              <input
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                onKeyDown={(e) => e.key === "Enter" && execute()}
+                placeholder="Enter farmer query in Hindi, English, or Indic script..."
+              />
+              <select value={provider} onChange={(e) => setProvider(e.target.value)}>
+                <option value="ollama_bge_m3">ollama_bge_m3 (default)</option>
+                <option value="ollama_qwen3">ollama_qwen3 (1024d)</option>
+              </select>
+              <button className="primary" onClick={() => execute()} disabled={loading}>
+                {loading ? "Running..." : "Retrieve"}
+              </button>
+            </div>
 
-        <div className="presets">
-          {PRESETS.map((p) => (
-            <button
-              key={p}
-              className="preset"
-              onClick={() => {
-                setQuery(p);
-                execute(p);
-              }}
-            >
-              {p}
-            </button>
-          ))}
-        </div>
+            <div className="presets">
+              {PRESETS.map((p) => (
+                <button
+                  key={p}
+                  className="preset"
+                  onClick={() => {
+                    setQuery(p);
+                    execute(p);
+                  }}
+                >
+                  {p}
+                </button>
+              ))}
+            </div>
+          </>
+        )}
 
         {error && <div className="banner abstain">{error}</div>}
 
@@ -203,8 +214,8 @@ export default function App() {
           <>
             <div className={`banner ${result.abstain ? "abstain" : "ok"}`}>
               {result.abstain
-                ? `ABSTAIN & ESCALATE — crop_margin=${result.crop_margin} · specificity_warning=${String(result.specificity_warning)}`
-                : `VERBATIM ADVISORY READY — crop_margin=${result.crop_margin} · ${result.timings_ms.total}ms`}
+                ? `ABSTAIN & ESCALATE (${result.abstain_reasons.join(", ")}) — cos=${result.top1_dense_cosine} < floor=${result.active_floor} · mode=${result.search_mode}`
+                : `VERBATIM ADVISORY READY — cos=${result.top1_dense_cosine} ≥ floor=${result.active_floor} · mode=${result.search_mode} · ${result.timings_ms.total}ms`}
             </div>
             <div className="cards">
               {result.hits.map((h) => (
@@ -213,7 +224,7 @@ export default function App() {
                     <span>#{h.rank}</span>
                     <span>Crop: {h.crop}</span>
                     <span>Category: {h.category}</span>
-                    <span>RRF: {h.score.toFixed(4)}</span>
+                    <span>Score: {h.score.toFixed(4)}</span>
                     {h.state && <span>{h.state}</span>}
                   </div>
                   <div><strong>Archived Query:</strong> {h.query}</div>
@@ -234,7 +245,7 @@ export default function App() {
                 ) : (
                   <>
                     <div className={`banner ${val.abstain ? "abstain" : "ok"}`}>
-                      {val.abstain ? "Abstain" : "Pass"} · margin {val.crop_margin} · {val.timings_ms.total}ms
+                      {val.abstain ? `Abstain (${val.abstain_reasons.join(", ")})` : "Pass"} · cos {val.top1_dense_cosine} / {val.active_floor} · {val.timings_ms.total}ms
                     </div>
                     {val.hits.slice(0, 2).map((h) => (
                       <div key={h.id} style={{ marginTop: 10 }}>
@@ -304,17 +315,17 @@ export default function App() {
             <div className="card">
               <h3>Calibration & Geospatial Pulse</h3>
               <div className="slider-row">
-                <label htmlFor="margin-slider">Crop-Consensus Margin Floor</label>
-                <span>{marginThreshold.toFixed(2)}</span>
+                <label htmlFor="cos-slider">Dense Cosine Floor</label>
+                <span>{cosineFloor.toFixed(3)}</span>
               </div>
               <input
-                id="margin-slider"
+                id="cos-slider"
                 type="range"
-                min={0}
-                max={0.5}
-                step={0.01}
-                value={marginThreshold}
-                onChange={(e) => setMarginThreshold(parseFloat(e.target.value))}
+                min={0.4}
+                max={0.85}
+                step={0.005}
+                value={cosineFloor}
+                onChange={(e) => setCosineFloor(parseFloat(e.target.value))}
                 style={{ width: "100%" }}
               />
 
@@ -329,7 +340,7 @@ export default function App() {
 
               <div className="slider-row">
                 <label htmlFor="crop-filter">Cluster Slice</label>
-                <select id="crop-filter" value={seasonFilter} onChange={(e) => setSeasonFilter(e.target.value)}>
+                <select id="crop-filter" value={cropFilter} onChange={(e) => setCropFilter(e.target.value)}>
                   <option value="ALL">All ({points.length})</option>
                   <option value="Wheat">Wheat</option>
                   <option value="Paddy">Paddy</option>
@@ -340,7 +351,7 @@ export default function App() {
 
               {result && (
                 <div className={`banner ${simulatedAbstain ? "abstain" : "ok"}`}>
-                  Simulated Gate: {simulatedAbstain ? "ABSTAIN" : "PASS"} · margin {result.crop_margin}
+                  Simulated Gate: {simulatedAbstain ? "ABSTAIN" : "PASS"} · cos {result.top1_dense_cosine} vs {cosineFloor.toFixed(3)}
                 </div>
               )}
 
@@ -355,6 +366,8 @@ export default function App() {
             </div>
           </div>
         )}
+
+        {tab === "ops" && <OpsPanel defaultProvider={provider} />}
       </section>
     </div>
   );
