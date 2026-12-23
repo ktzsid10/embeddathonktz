@@ -6,6 +6,9 @@ import {
   streamSearch,
   type ArenaResponse,
   type SearchResponse,
+  getDataMode,
+  subscribeDataMode,
+  type DataMode,
   type UmapPoint,
 } from "./api";
 import { OpsPanel } from "./OpsPanel";
@@ -28,6 +31,8 @@ function cropColor(crop: string) {
 }
 
 export default function App() {
+  const [dataMode, setDataMode] = useState<DataMode>(getDataMode());
+  useEffect(() => subscribeDataMode(setDataMode), []);
   const [tab, setTab] = useState<Tab>("console");
   const [query, setQuery] = useState(PRESETS[0]);
   const [provider, setProvider] = useState("ollama_bge_m3");
@@ -154,6 +159,7 @@ export default function App() {
         <div className="brand">
           <span>KisanSetu v2</span>
           <span className="pill">Script-Aware Hybrid + Calibrated Gate</span>
+          <span className="pill">{dataMode === "live" ? "Live Local API" : "Static Demo Snapshot"}</span>
         </div>
         <nav className="tabs">
           {(["console", "arena", "waterfall", "nebula", "ops"] as Tab[]).map((t) => (

@@ -12,7 +12,7 @@ app = FastAPI(title="KisanSetu v2 API", version="2.1.0")
 app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["*"], allow_headers=["*"])
 
 router = ModelRouter()
-_qdrant_lock = threading.Lock()
+_qdrant_lock = threading.RLock()
 _qdrant_client: QdrantClient | None = None
 _retrievers: dict[str, HybridRetriever] = {}
 _cache: dict[tuple[str, str], dict] = {}

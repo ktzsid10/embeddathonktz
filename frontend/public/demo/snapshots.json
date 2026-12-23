@@ -1,0 +1,924 @@
+{
+  "search": {
+    "ollama_bge_m3": {
+      "गेहूं में पीला रतुआ रोग": {
+        "query": "गेहूं में पीला रतुआ रोग",
+        "cleaned_query": "गेहूं में पीला रतुआ रोग",
+        "provider": "ollama_bge_m3",
+        "collection": "kisansetu_bge_m3",
+        "search_mode": "dense_indic",
+        "abstain": false,
+        "abstain_reasons": [],
+        "top1_dense_cosine": 0.5597,
+        "active_floor": 0.528,
+        "crop_margin": 0.0044,
+        "specificity_warning": false,
+        "hits": [
+          {
+            "id": 174,
+            "rank": 1,
+            "score": 0.5596558894127993,
+            "query": "Root rotting in green gram",
+            "answer": "Recommended to spray Custodia @ 2 gm per litre of water.",
+            "crop": "Green Gram (Moong Bean/ Moong)",
+            "category": "Pulses",
+            "state": "ODISHA",
+            "district": "KENDRAPARA"
+          },
+          {
+            "id": 1527,
+            "rank": 2,
+            "score": 0.5552491555164538,
+            "query": "Leaf spot disease in groundnut",
+            "answer": "Recommended to spray Amistar ( Azoxystrobin 23% SC) @ 200 ml in 200 Litre water per acre ( 15ml in 15 Litre water)",
+            "crop": "Groundnut (pea nut/mung phalli)",
+            "category": "Oilseeds",
+            "state": "ODISHA",
+            "district": "BARGARH"
+          },
+          {
+            "id": 129,
+            "rank": 3,
+            "score": 0.5521844457218101,
+            "query": "Fungal infection in green gram",
+            "answer": "Recommended to spray Ridomil Gold METALAXYL 4%+MANCOZEB 64% WP @ 400g/acre/200liter(2g/1liter) of water to control fungal infection of green gram",
+            "crop": "Green Gram (Moong Bean/ Moong)",
+            "category": "Pulses",
+            "state": "ODISHA",
+            "district": "BHADRAK"
+          }
+        ],
+        "timings_ms": {
+          "embed": 187.9,
+          "qdrant_rrf": 43.3,
+          "total": 231.3
+        }
+      },
+      "cotton leaf curl whitefly spray dosage": {
+        "query": "cotton leaf curl whitefly spray dosage",
+        "cleaned_query": "cotton leaf curl whitefly spray dosage",
+        "provider": "ollama_bge_m3",
+        "collection": "kisansetu_bge_m3",
+        "search_mode": "hybrid_rrf",
+        "abstain": true,
+        "abstain_reasons": [
+          "low_dense_cosine"
+        ],
+        "top1_dense_cosine": 0.6746,
+        "active_floor": 0.73,
+        "crop_margin": 0.035,
+        "specificity_warning": false,
+        "hits": [
+          {
+            "id": 2127,
+            "rank": 1,
+            "score": 0.75,
+            "query": "whitefly in cotton ?",
+            "answer": "Dichlorvos 76% EC 400 ml / ekar",
+            "crop": "Cotton (Kapas)",
+            "category": "Fiber Crops",
+            "state": "UTTAR PRADESH",
+            "district": "AGRA"
+          },
+          {
+            "id": 1292,
+            "rank": 2,
+            "score": 0.5555555555555556,
+            "query": "Information regading how to control leaf curl in cotton crops?",
+            "answer": "spray 200ml-350ml rogor or 400 ml malathion in 150-200 lit water /acre.",
+            "crop": "Cotton (Kapas)",
+            "category": "Fiber Crops",
+            "state": "HARYANA",
+            "district": "PALWAL"
+          },
+          {
+            "id": 1509,
+            "rank": 3,
+            "score": 0.4583333333333333,
+            "query": "Information regarding the control of leaf curl virus in cotton?",
+            "answer": "Spray 1 gm cobalt chloride in 100 liters of water per acre for the control of para wilt in cotton",
+            "crop": "Paddy (Dhan)",
+            "category": "Cereals",
+            "state": "PUNJAB",
+            "district": "FAZILKA"
+          }
+        ],
+        "timings_ms": {
+          "embed": 106.3,
+          "qdrant_rrf": 247.0,
+          "total": 353.4
+        }
+      },
+      "asked for plant protection": {
+        "query": "asked for plant protection",
+        "cleaned_query": "asked for plant protection",
+        "provider": "ollama_bge_m3",
+        "collection": "kisansetu_bge_m3",
+        "search_mode": "hybrid_rrf",
+        "abstain": true,
+        "abstain_reasons": [
+          "underspecified"
+        ],
+        "top1_dense_cosine": 0.8928,
+        "active_floor": 0.73,
+        "crop_margin": 0.1497,
+        "specificity_warning": true,
+        "hits": [
+          {
+            "id": 1734,
+            "rank": 1,
+            "score": 1.0,
+            "query": "Asked about plant protection in",
+            "answer": "spray 2.0 g. Metalaxyl - MZ 72WP.",
+            "crop": "Tomato",
+            "category": "Vegetables",
+            "state": "KARNATAKA",
+            "district": "MYSORE"
+          },
+          {
+            "id": 827,
+            "rank": 2,
+            "score": 0.5833333333333333,
+            "query": "Asked about plant protection in Paddy (storage)",
+            "answer": "அலுமினியம் பாஸ்பைடு மாத்திரைகளுக்குப் பரிந்துரைக்கப்படுகிறது",
+            "crop": "Paddy (Dhan)",
+            "category": "Cereals",
+            "state": "KARNATAKA",
+            "district": "SHIMOGA"
+          },
+          {
+            "id": 13,
+            "rank": 3,
+            "score": 0.41666666666666663,
+            "query": "TELL ME ABOUT PLANT PROTECTION OF GROUNDNUT",
+            "answer": "DRENCHING OF CARBENDAZIM 1 KG PER HA WITH IRRIGATION",
+            "crop": "Groundnut (pea nut/mung phalli)",
+            "category": "Oilseeds",
+            "state": "RAJASTHAN",
+            "district": "CHURU"
+          }
+        ],
+        "timings_ms": {
+          "embed": 110.6,
+          "qdrant_rrf": 68.4,
+          "total": 179.0
+        }
+      },
+      "dragon fruit export subsidy": {
+        "query": "dragon fruit export subsidy",
+        "cleaned_query": "dragon fruit export subsidy",
+        "provider": "ollama_bge_m3",
+        "collection": "kisansetu_bge_m3",
+        "search_mode": "hybrid_rrf",
+        "abstain": true,
+        "abstain_reasons": [
+          "low_dense_cosine"
+        ],
+        "top1_dense_cosine": 0.6071,
+        "active_floor": 0.73,
+        "crop_margin": 0.0285,
+        "specificity_warning": false,
+        "hits": [
+          {
+            "id": 480,
+            "rank": 1,
+            "score": 1.0,
+            "query": "Asked about management of bug in dragon fruit",
+            "answer": "അസാഡിറാക്റ്റിൻ 5 മില്ലി/ലിറ്റർ തളിക്കാൻ ശുപാർശ ചെയ്യുന്നു.",
+            "crop": "Pineapple",
+            "category": "Fruits",
+            "state": "KERALA",
+            "district": "KOLLAM"
+          },
+          {
+            "id": 903,
+            "rank": 2,
+            "score": 0.5,
+            "query": "subsidy on agri-equipments?",
+            "answer": "ap apna aavedan www.upagriculture.com par karaye.",
+            "crop": "Others",
+            "category": "Others",
+            "state": "UTTAR PRADESH",
+            "district": "ALLAHABAD"
+          },
+          {
+            "id": 1145,
+            "rank": 3,
+            "score": 0.40476190476190477,
+            "query": "ABOUT SUBSIDY",
+            "answer": "RECOMMENDED CONSULT AHO",
+            "crop": "Brinjal",
+            "category": "Vegetables",
+            "state": "ODISHA",
+            "district": "BARGARH"
+          }
+        ],
+        "timings_ms": {
+          "embed": 103.4,
+          "qdrant_rrf": 57.5,
+          "total": 161.0
+        }
+      }
+    },
+    "ollama_qwen3": {
+      "गेहूं में पीला रतुआ रोग": {
+        "query": "गेहूं में पीला रतुआ रोग",
+        "cleaned_query": "गेहूं में पीला रतुआ रोग",
+        "provider": "ollama_qwen3",
+        "collection": "kisansetu_v2",
+        "search_mode": "dense_indic",
+        "abstain": false,
+        "abstain_reasons": [],
+        "top1_dense_cosine": 0.576,
+        "active_floor": 0.515,
+        "crop_margin": 0.006,
+        "specificity_warning": false,
+        "hits": [
+          {
+            "id": 490,
+            "rank": 1,
+            "score": 0.5759515226278202,
+            "query": "INFORMATION REGARDING CONTROL OF YELLOW RUST IN WHEAT CROP ?",
+            "answer": "SPRAY TILT @ 200ML IN 200LITRES OF WATER/ACRE.",
+            "crop": "Wheat",
+            "category": "Cereals",
+            "state": "PUNJAB",
+            "district": "BARNALA"
+          },
+          {
+            "id": 665,
+            "rank": 2,
+            "score": 0.5699052190541555,
+            "query": "Yellow Leaf in paddy Crop?",
+            "answer": "Maincojeb 75%WP 500gm/acre/200 litre pani me milaakar spray karen",
+            "crop": "Others",
+            "category": "Others",
+            "state": "UTTAR PRADESH",
+            "district": "BAHRAICH"
+          },
+          {
+            "id": 533,
+            "rank": 3,
+            "score": 0.5594086797871078,
+            "query": "urad crop affecetd by leaf spot",
+            "answer": "spray mancozeb 75wp 2 gm/liter water",
+            "crop": "Others",
+            "category": "Others",
+            "state": "RAJASTHAN",
+            "district": "BUNDI"
+          }
+        ],
+        "timings_ms": {
+          "embed": 1880.8,
+          "qdrant_rrf": 6.4,
+          "total": 1887.2
+        }
+      },
+      "cotton leaf curl whitefly spray dosage": {
+        "query": "cotton leaf curl whitefly spray dosage",
+        "cleaned_query": "cotton leaf curl whitefly spray dosage",
+        "provider": "ollama_qwen3",
+        "collection": "kisansetu_v2",
+        "search_mode": "hybrid_rrf",
+        "abstain": false,
+        "abstain_reasons": [],
+        "top1_dense_cosine": 0.6649,
+        "active_floor": 0.63,
+        "crop_margin": 0.0264,
+        "specificity_warning": false,
+        "hits": [
+          {
+            "id": 1554,
+            "rank": 1,
+            "score": 0.7,
+            "query": "Asking about Whitefly management in Cotton",
+            "answer": "கேள்வி: பருத்தி வெள்ளை ஈ தாக்குதல் : பதில்: 10 லிட்டர் நீருக்கு தையோமீதோசெம் (Thiamethoxam) மருந்தினை 4 கிராம் என்ற அளவில் கலந்து தெளிக்கவும்",
+            "crop": "Groundnut (pea nut/mung phalli)",
+            "category": "Oilseeds",
+            "state": "TAMILNADU",
+            "district": "SALEM"
+          },
+          {
+            "id": 1292,
+            "rank": 2,
+            "score": 0.5769230769230769,
+            "query": "Information regading how to control leaf curl in cotton crops?",
+            "answer": "spray 200ml-350ml rogor or 400 ml malathion in 150-200 lit water /acre.",
+            "crop": "Cotton (Kapas)",
+            "category": "Fiber Crops",
+            "state": "HARYANA",
+            "district": "PALWAL"
+          },
+          {
+            "id": 1509,
+            "rank": 3,
+            "score": 0.4444444444444444,
+            "query": "Information regarding the control of leaf curl virus in cotton?",
+            "answer": "Spray 1 gm cobalt chloride in 100 liters of water per acre for the control of para wilt in cotton",
+            "crop": "Paddy (Dhan)",
+            "category": "Cereals",
+            "state": "PUNJAB",
+            "district": "FAZILKA"
+          }
+        ],
+        "timings_ms": {
+          "embed": 242.3,
+          "qdrant_rrf": 53.2,
+          "total": 295.6
+        }
+      },
+      "asked for plant protection": {
+        "query": "asked for plant protection",
+        "cleaned_query": "asked for plant protection",
+        "provider": "ollama_qwen3",
+        "collection": "kisansetu_v2",
+        "search_mode": "hybrid_rrf",
+        "abstain": true,
+        "abstain_reasons": [
+          "underspecified",
+          "low_dense_cosine"
+        ],
+        "top1_dense_cosine": 0.5823,
+        "active_floor": 0.63,
+        "crop_margin": 0.0079,
+        "specificity_warning": true,
+        "hits": [
+          {
+            "id": 1734,
+            "rank": 1,
+            "score": 1.0,
+            "query": "Asked about plant protection in",
+            "answer": "spray 2.0 g. Metalaxyl - MZ 72WP.",
+            "crop": "Tomato",
+            "category": "Vegetables",
+            "state": "KARNATAKA",
+            "district": "MYSORE"
+          },
+          {
+            "id": 1833,
+            "rank": 2,
+            "score": 0.5,
+            "query": "Plant protection of Pea ......?",
+            "answer": "Kisan bhai aap Chlorpyriphos 50% + Cypermethrin 5% EC @ 300-400 ml prati acre ki dar se spray",
+            "crop": "Pea (Vegetable)",
+            "category": "Vegetables",
+            "state": "UTTAR PRADESH",
+            "district": "JHANSI"
+          },
+          {
+            "id": 827,
+            "rank": 3,
+            "score": 0.47619047619047616,
+            "query": "Asked about plant protection in Paddy (storage)",
+            "answer": "அலுமினியம் பாஸ்பைடு மாத்திரைகளுக்குப் பரிந்துரைக்கப்படுகிறது",
+            "crop": "Paddy (Dhan)",
+            "category": "Cereals",
+            "state": "KARNATAKA",
+            "district": "SHIMOGA"
+          }
+        ],
+        "timings_ms": {
+          "embed": 215.3,
+          "qdrant_rrf": 46.3,
+          "total": 261.6
+        }
+      },
+      "dragon fruit export subsidy": {
+        "query": "dragon fruit export subsidy",
+        "cleaned_query": "dragon fruit export subsidy",
+        "provider": "ollama_qwen3",
+        "collection": "kisansetu_v2",
+        "search_mode": "hybrid_rrf",
+        "abstain": true,
+        "abstain_reasons": [
+          "low_dense_cosine"
+        ],
+        "top1_dense_cosine": 0.4891,
+        "active_floor": 0.63,
+        "crop_margin": 0.0096,
+        "specificity_warning": false,
+        "hits": [
+          {
+            "id": 480,
+            "rank": 1,
+            "score": 1.0,
+            "query": "Asked about management of bug in dragon fruit",
+            "answer": "അസാഡിറാക്റ്റിൻ 5 മില്ലി/ലിറ്റർ തളിക്കാൻ ശുപാർശ ചെയ്യുന്നു.",
+            "crop": "Pineapple",
+            "category": "Fruits",
+            "state": "KERALA",
+            "district": "KOLLAM"
+          },
+          {
+            "id": 1445,
+            "rank": 2,
+            "score": 0.4444444444444444,
+            "query": "asking for krishi honda subsidy",
+            "answer": "contact agriculture department",
+            "crop": "Others",
+            "category": "Others",
+            "state": "KARNATAKA",
+            "district": "BAGALKOT"
+          },
+          {
+            "id": 1145,
+            "rank": 3,
+            "score": 0.3333333333333333,
+            "query": "ABOUT SUBSIDY",
+            "answer": "RECOMMENDED CONSULT AHO",
+            "crop": "Brinjal",
+            "category": "Vegetables",
+            "state": "ODISHA",
+            "district": "BARGARH"
+          }
+        ],
+        "timings_ms": {
+          "embed": 207.9,
+          "qdrant_rrf": 50.7,
+          "total": 258.7
+        }
+      }
+    }
+  },
+  "arena": {
+    "गेहूं में पीला रतुआ रोग": {
+      "query": "गेहूं में पीला रतुआ रोग",
+      "results": {
+        "ollama_bge_m3": {
+          "query": "गेहूं में पीला रतुआ रोग",
+          "cleaned_query": "गेहूं में पीला रतुआ रोग",
+          "provider": "ollama_bge_m3",
+          "collection": "kisansetu_bge_m3",
+          "search_mode": "dense_indic",
+          "abstain": false,
+          "abstain_reasons": [],
+          "top1_dense_cosine": 0.5597,
+          "active_floor": 0.528,
+          "crop_margin": 0.0044,
+          "specificity_warning": false,
+          "hits": [
+            {
+              "id": 174,
+              "rank": 1,
+              "score": 0.5596558894127993,
+              "query": "Root rotting in green gram",
+              "answer": "Recommended to spray Custodia @ 2 gm per litre of water.",
+              "crop": "Green Gram (Moong Bean/ Moong)",
+              "category": "Pulses",
+              "state": "ODISHA",
+              "district": "KENDRAPARA"
+            },
+            {
+              "id": 1527,
+              "rank": 2,
+              "score": 0.5552491555164538,
+              "query": "Leaf spot disease in groundnut",
+              "answer": "Recommended to spray Amistar ( Azoxystrobin 23% SC) @ 200 ml in 200 Litre water per acre ( 15ml in 15 Litre water)",
+              "crop": "Groundnut (pea nut/mung phalli)",
+              "category": "Oilseeds",
+              "state": "ODISHA",
+              "district": "BARGARH"
+            },
+            {
+              "id": 129,
+              "rank": 3,
+              "score": 0.5521844457218101,
+              "query": "Fungal infection in green gram",
+              "answer": "Recommended to spray Ridomil Gold METALAXYL 4%+MANCOZEB 64% WP @ 400g/acre/200liter(2g/1liter) of water to control fungal infection of green gram",
+              "crop": "Green Gram (Moong Bean/ Moong)",
+              "category": "Pulses",
+              "state": "ODISHA",
+              "district": "BHADRAK"
+            }
+          ],
+          "timings_ms": {
+            "embed": 187.9,
+            "qdrant_rrf": 43.3,
+            "total": 231.3
+          }
+        },
+        "ollama_qwen3": {
+          "query": "गेहूं में पीला रतुआ रोग",
+          "cleaned_query": "गेहूं में पीला रतुआ रोग",
+          "provider": "ollama_qwen3",
+          "collection": "kisansetu_v2",
+          "search_mode": "dense_indic",
+          "abstain": false,
+          "abstain_reasons": [],
+          "top1_dense_cosine": 0.576,
+          "active_floor": 0.515,
+          "crop_margin": 0.006,
+          "specificity_warning": false,
+          "hits": [
+            {
+              "id": 490,
+              "rank": 1,
+              "score": 0.5759515226278202,
+              "query": "INFORMATION REGARDING CONTROL OF YELLOW RUST IN WHEAT CROP ?",
+              "answer": "SPRAY TILT @ 200ML IN 200LITRES OF WATER/ACRE.",
+              "crop": "Wheat",
+              "category": "Cereals",
+              "state": "PUNJAB",
+              "district": "BARNALA"
+            },
+            {
+              "id": 665,
+              "rank": 2,
+              "score": 0.5699052190541555,
+              "query": "Yellow Leaf in paddy Crop?",
+              "answer": "Maincojeb 75%WP 500gm/acre/200 litre pani me milaakar spray karen",
+              "crop": "Others",
+              "category": "Others",
+              "state": "UTTAR PRADESH",
+              "district": "BAHRAICH"
+            },
+            {
+              "id": 533,
+              "rank": 3,
+              "score": 0.5594086797871078,
+              "query": "urad crop affecetd by leaf spot",
+              "answer": "spray mancozeb 75wp 2 gm/liter water",
+              "crop": "Others",
+              "category": "Others",
+              "state": "RAJASTHAN",
+              "district": "BUNDI"
+            }
+          ],
+          "timings_ms": {
+            "embed": 1880.8,
+            "qdrant_rrf": 6.4,
+            "total": 1887.2
+          }
+        }
+      }
+    },
+    "cotton leaf curl whitefly spray dosage": {
+      "query": "cotton leaf curl whitefly spray dosage",
+      "results": {
+        "ollama_bge_m3": {
+          "query": "cotton leaf curl whitefly spray dosage",
+          "cleaned_query": "cotton leaf curl whitefly spray dosage",
+          "provider": "ollama_bge_m3",
+          "collection": "kisansetu_bge_m3",
+          "search_mode": "hybrid_rrf",
+          "abstain": true,
+          "abstain_reasons": [
+            "low_dense_cosine"
+          ],
+          "top1_dense_cosine": 0.6746,
+          "active_floor": 0.73,
+          "crop_margin": 0.035,
+          "specificity_warning": false,
+          "hits": [
+            {
+              "id": 2127,
+              "rank": 1,
+              "score": 0.75,
+              "query": "whitefly in cotton ?",
+              "answer": "Dichlorvos 76% EC 400 ml / ekar",
+              "crop": "Cotton (Kapas)",
+              "category": "Fiber Crops",
+              "state": "UTTAR PRADESH",
+              "district": "AGRA"
+            },
+            {
+              "id": 1292,
+              "rank": 2,
+              "score": 0.5555555555555556,
+              "query": "Information regading how to control leaf curl in cotton crops?",
+              "answer": "spray 200ml-350ml rogor or 400 ml malathion in 150-200 lit water /acre.",
+              "crop": "Cotton (Kapas)",
+              "category": "Fiber Crops",
+              "state": "HARYANA",
+              "district": "PALWAL"
+            },
+            {
+              "id": 1509,
+              "rank": 3,
+              "score": 0.4583333333333333,
+              "query": "Information regarding the control of leaf curl virus in cotton?",
+              "answer": "Spray 1 gm cobalt chloride in 100 liters of water per acre for the control of para wilt in cotton",
+              "crop": "Paddy (Dhan)",
+              "category": "Cereals",
+              "state": "PUNJAB",
+              "district": "FAZILKA"
+            }
+          ],
+          "timings_ms": {
+            "embed": 106.3,
+            "qdrant_rrf": 247.0,
+            "total": 353.4
+          }
+        },
+        "ollama_qwen3": {
+          "query": "cotton leaf curl whitefly spray dosage",
+          "cleaned_query": "cotton leaf curl whitefly spray dosage",
+          "provider": "ollama_qwen3",
+          "collection": "kisansetu_v2",
+          "search_mode": "hybrid_rrf",
+          "abstain": false,
+          "abstain_reasons": [],
+          "top1_dense_cosine": 0.6649,
+          "active_floor": 0.63,
+          "crop_margin": 0.0264,
+          "specificity_warning": false,
+          "hits": [
+            {
+              "id": 1554,
+              "rank": 1,
+              "score": 0.7,
+              "query": "Asking about Whitefly management in Cotton",
+              "answer": "கேள்வி: பருத்தி வெள்ளை ஈ தாக்குதல் : பதில்: 10 லிட்டர் நீருக்கு தையோமீதோசெம் (Thiamethoxam) மருந்தினை 4 கிராம் என்ற அளவில் கலந்து தெளிக்கவும்",
+              "crop": "Groundnut (pea nut/mung phalli)",
+              "category": "Oilseeds",
+              "state": "TAMILNADU",
+              "district": "SALEM"
+            },
+            {
+              "id": 1292,
+              "rank": 2,
+              "score": 0.5769230769230769,
+              "query": "Information regading how to control leaf curl in cotton crops?",
+              "answer": "spray 200ml-350ml rogor or 400 ml malathion in 150-200 lit water /acre.",
+              "crop": "Cotton (Kapas)",
+              "category": "Fiber Crops",
+              "state": "HARYANA",
+              "district": "PALWAL"
+            },
+            {
+              "id": 1509,
+              "rank": 3,
+              "score": 0.4444444444444444,
+              "query": "Information regarding the control of leaf curl virus in cotton?",
+              "answer": "Spray 1 gm cobalt chloride in 100 liters of water per acre for the control of para wilt in cotton",
+              "crop": "Paddy (Dhan)",
+              "category": "Cereals",
+              "state": "PUNJAB",
+              "district": "FAZILKA"
+            }
+          ],
+          "timings_ms": {
+            "embed": 242.3,
+            "qdrant_rrf": 53.2,
+            "total": 295.6
+          }
+        }
+      }
+    },
+    "asked for plant protection": {
+      "query": "asked for plant protection",
+      "results": {
+        "ollama_bge_m3": {
+          "query": "asked for plant protection",
+          "cleaned_query": "asked for plant protection",
+          "provider": "ollama_bge_m3",
+          "collection": "kisansetu_bge_m3",
+          "search_mode": "hybrid_rrf",
+          "abstain": true,
+          "abstain_reasons": [
+            "underspecified"
+          ],
+          "top1_dense_cosine": 0.8928,
+          "active_floor": 0.73,
+          "crop_margin": 0.1497,
+          "specificity_warning": true,
+          "hits": [
+            {
+              "id": 1734,
+              "rank": 1,
+              "score": 1.0,
+              "query": "Asked about plant protection in",
+              "answer": "spray 2.0 g. Metalaxyl - MZ 72WP.",
+              "crop": "Tomato",
+              "category": "Vegetables",
+              "state": "KARNATAKA",
+              "district": "MYSORE"
+            },
+            {
+              "id": 827,
+              "rank": 2,
+              "score": 0.5833333333333333,
+              "query": "Asked about plant protection in Paddy (storage)",
+              "answer": "அலுமினியம் பாஸ்பைடு மாத்திரைகளுக்குப் பரிந்துரைக்கப்படுகிறது",
+              "crop": "Paddy (Dhan)",
+              "category": "Cereals",
+              "state": "KARNATAKA",
+              "district": "SHIMOGA"
+            },
+            {
+              "id": 13,
+              "rank": 3,
+              "score": 0.41666666666666663,
+              "query": "TELL ME ABOUT PLANT PROTECTION OF GROUNDNUT",
+              "answer": "DRENCHING OF CARBENDAZIM 1 KG PER HA WITH IRRIGATION",
+              "crop": "Groundnut (pea nut/mung phalli)",
+              "category": "Oilseeds",
+              "state": "RAJASTHAN",
+              "district": "CHURU"
+            }
+          ],
+          "timings_ms": {
+            "embed": 110.6,
+            "qdrant_rrf": 68.4,
+            "total": 179.0
+          }
+        },
+        "ollama_qwen3": {
+          "query": "asked for plant protection",
+          "cleaned_query": "asked for plant protection",
+          "provider": "ollama_qwen3",
+          "collection": "kisansetu_v2",
+          "search_mode": "hybrid_rrf",
+          "abstain": true,
+          "abstain_reasons": [
+            "underspecified",
+            "low_dense_cosine"
+          ],
+          "top1_dense_cosine": 0.5823,
+          "active_floor": 0.63,
+          "crop_margin": 0.0079,
+          "specificity_warning": true,
+          "hits": [
+            {
+              "id": 1734,
+              "rank": 1,
+              "score": 1.0,
+              "query": "Asked about plant protection in",
+              "answer": "spray 2.0 g. Metalaxyl - MZ 72WP.",
+              "crop": "Tomato",
+              "category": "Vegetables",
+              "state": "KARNATAKA",
+              "district": "MYSORE"
+            },
+            {
+              "id": 1833,
+              "rank": 2,
+              "score": 0.5,
+              "query": "Plant protection of Pea ......?",
+              "answer": "Kisan bhai aap Chlorpyriphos 50% + Cypermethrin 5% EC @ 300-400 ml prati acre ki dar se spray",
+              "crop": "Pea (Vegetable)",
+              "category": "Vegetables",
+              "state": "UTTAR PRADESH",
+              "district": "JHANSI"
+            },
+            {
+              "id": 827,
+              "rank": 3,
+              "score": 0.47619047619047616,
+              "query": "Asked about plant protection in Paddy (storage)",
+              "answer": "அலுமினியம் பாஸ்பைடு மாத்திரைகளுக்குப் பரிந்துரைக்கப்படுகிறது",
+              "crop": "Paddy (Dhan)",
+              "category": "Cereals",
+              "state": "KARNATAKA",
+              "district": "SHIMOGA"
+            }
+          ],
+          "timings_ms": {
+            "embed": 215.3,
+            "qdrant_rrf": 46.3,
+            "total": 261.6
+          }
+        }
+      }
+    },
+    "dragon fruit export subsidy": {
+      "query": "dragon fruit export subsidy",
+      "results": {
+        "ollama_bge_m3": {
+          "query": "dragon fruit export subsidy",
+          "cleaned_query": "dragon fruit export subsidy",
+          "provider": "ollama_bge_m3",
+          "collection": "kisansetu_bge_m3",
+          "search_mode": "hybrid_rrf",
+          "abstain": true,
+          "abstain_reasons": [
+            "low_dense_cosine"
+          ],
+          "top1_dense_cosine": 0.6071,
+          "active_floor": 0.73,
+          "crop_margin": 0.0285,
+          "specificity_warning": false,
+          "hits": [
+            {
+              "id": 480,
+              "rank": 1,
+              "score": 1.0,
+              "query": "Asked about management of bug in dragon fruit",
+              "answer": "അസാഡിറാക്റ്റിൻ 5 മില്ലി/ലിറ്റർ തളിക്കാൻ ശുപാർശ ചെയ്യുന്നു.",
+              "crop": "Pineapple",
+              "category": "Fruits",
+              "state": "KERALA",
+              "district": "KOLLAM"
+            },
+            {
+              "id": 903,
+              "rank": 2,
+              "score": 0.5,
+              "query": "subsidy on agri-equipments?",
+              "answer": "ap apna aavedan www.upagriculture.com par karaye.",
+              "crop": "Others",
+              "category": "Others",
+              "state": "UTTAR PRADESH",
+              "district": "ALLAHABAD"
+            },
+            {
+              "id": 1145,
+              "rank": 3,
+              "score": 0.40476190476190477,
+              "query": "ABOUT SUBSIDY",
+              "answer": "RECOMMENDED CONSULT AHO",
+              "crop": "Brinjal",
+              "category": "Vegetables",
+              "state": "ODISHA",
+              "district": "BARGARH"
+            }
+          ],
+          "timings_ms": {
+            "embed": 103.4,
+            "qdrant_rrf": 57.5,
+            "total": 161.0
+          }
+        },
+        "ollama_qwen3": {
+          "query": "dragon fruit export subsidy",
+          "cleaned_query": "dragon fruit export subsidy",
+          "provider": "ollama_qwen3",
+          "collection": "kisansetu_v2",
+          "search_mode": "hybrid_rrf",
+          "abstain": true,
+          "abstain_reasons": [
+            "low_dense_cosine"
+          ],
+          "top1_dense_cosine": 0.4891,
+          "active_floor": 0.63,
+          "crop_margin": 0.0096,
+          "specificity_warning": false,
+          "hits": [
+            {
+              "id": 480,
+              "rank": 1,
+              "score": 1.0,
+              "query": "Asked about management of bug in dragon fruit",
+              "answer": "അസാഡിറാക്റ്റിൻ 5 മില്ലി/ലിറ്റർ തളിക്കാൻ ശുപാർശ ചെയ്യുന്നു.",
+              "crop": "Pineapple",
+              "category": "Fruits",
+              "state": "KERALA",
+              "district": "KOLLAM"
+            },
+            {
+              "id": 1445,
+              "rank": 2,
+              "score": 0.4444444444444444,
+              "query": "asking for krishi honda subsidy",
+              "answer": "contact agriculture department",
+              "crop": "Others",
+              "category": "Others",
+              "state": "KARNATAKA",
+              "district": "BAGALKOT"
+            },
+            {
+              "id": 1145,
+              "rank": 3,
+              "score": 0.3333333333333333,
+              "query": "ABOUT SUBSIDY",
+              "answer": "RECOMMENDED CONSULT AHO",
+              "crop": "Brinjal",
+              "category": "Vegetables",
+              "state": "ODISHA",
+              "district": "BARGARH"
+            }
+          ],
+          "timings_ms": {
+            "embed": 207.9,
+            "qdrant_rrf": 50.7,
+            "total": 258.7
+          }
+        }
+      }
+    }
+  },
+  "load_sim": {
+    "ollama_bge_m3": {
+      "requests": 24,
+      "provider": "ollama_bge_m3",
+      "qps": 22.67,
+      "p50_ms": 0.0,
+      "p95_ms": 186.33,
+      "p99_ms": 189.89,
+      "cache_hit_ratio": 0.75,
+      "abstain_rate": 0.667,
+      "total_ms": 1058.5
+    },
+    "ollama_qwen3": {
+      "requests": 24,
+      "provider": "ollama_qwen3",
+      "qps": 14.29,
+      "p50_ms": 0.0,
+      "p95_ms": 282.81,
+      "p99_ms": 293.16,
+      "cache_hit_ratio": 0.75,
+      "abstain_rate": 0.333,
+      "total_ms": 1680.0
+    }
+  }
+}
