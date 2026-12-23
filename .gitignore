@@ -7,3 +7,4 @@ __pycache__/
 cache/chunks/
 results/eval_run.log
 *.log
+qdrant_storage/.lock
