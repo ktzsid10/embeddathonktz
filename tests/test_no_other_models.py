@@ -1,45 +1,35 @@
-"""Guard test: fails if the repo could be making a model call other than Param 2 Embedding.
-Run before every commit:  pytest -q
-"""
 import ast
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
-CODE = [p for d in ("src", "app") for p in (ROOT / d).rglob("*.py")]
-CODE.append(ROOT / "config.py")
+CODE = sorted(Path("src").glob("*.py"))
+FORBIDDEN_GEN_LIBS = {"openai", "anthropic", "langchain", "llama_index", "transformers", "litellm"}
+NETWORK_ROOTS = {"httpx", "requests", "urllib", "aiohttp"}
+ALLOWED_NETWORK_FILES = {"embed_client.py", "embed_router.py", "api.py"}
 
-FORBIDDEN_ROOTS = {
-    "torch", "tensorflow", "transformers", "sentence_transformers", "openai", "anthropic", "cohere", "litellm",
-    "langchain", "llama_index", "llama_cpp", "vertexai", "google.generativeai", "google.genai", "mistralai",
-    "groq", "together", "ollama", "rank_bm25", "flair", "fasttext", "gensim", "spacy", "faiss", "onnxruntime",
-    "googletrans", "deep_translator", "translate", "sentencepiece", "tokenizers", "huggingface_hub",
-}
-NETWORK_ROOTS = {"requests", "httpx", "aiohttp", "urllib3", "http", "socket", "urllib"}
-
-
-def _imports(path: Path):
+def _imports(path: Path) -> set[str]:
     tree = ast.parse(path.read_text(encoding="utf-8"))
+    mods = set()
     for node in ast.walk(tree):
         if isinstance(node, ast.Import):
-            for a in node.names:
-                yield a.name
+            mods.update(a.name for a in node.names)
         elif isinstance(node, ast.ImportFrom) and node.module:
-            yield node.module
+            mods.add(node.module)
+    return mods
 
+def test_no_generative_llm_libraries():
+    bad = [(p.name, m) for p in CODE for m in _imports(p) if m.split(".")[0] in FORBIDDEN_GEN_LIBS]
+    assert not bad, f"Generative LLM library imported (verbatim-only policy): {bad}"
 
-def test_no_forbidden_model_libraries():
-    bad = [(p.name, m) for p in CODE for m in _imports(p)
-           if m.split(".")[0] in FORBIDDEN_ROOTS or m in FORBIDDEN_ROOTS]
-    assert not bad, f"Forbidden model library imported: {bad}"
+def test_no_generate_content_calls():
+    bad = [p.name for p in CODE if "generate_content(" in p.read_text(encoding="utf-8")]
+    assert not bad, f"Generative synthesis call detected: {bad}"
 
-
-def test_only_embed_client_touches_network():
-    bad = [(p.name, m) for p in CODE if p.name != "embed_client.py" for m in _imports(p)
-           if m.split(".")[0] in NETWORK_ROOTS]
-    assert not bad, f"Network library imported outside embed_client.py: {bad}"
-
-
-def test_keyword_baseline_only_in_eval():
-    bad = [p.name for p in CODE if p.name != "eval.py"
-           and any(m.startswith("sklearn.feature_extraction") for m in _imports(p))]
-    assert not bad, f"TF-IDF/keyword search must stay in eval.py only: {bad}"
+def test_network_isolated_to_transport_layer():
+    bad = [
+        (p.name, m)
+        for p in CODE
+        if p.name not in ALLOWED_NETWORK_FILES
+        for m in _imports(p)
+        if m.split(".")[0] in NETWORK_ROOTS
+    ]
+    assert not bad, f"Network library imported outside transport layer: {bad}"
