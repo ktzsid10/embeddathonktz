@@ -1,0 +1,7 @@
+{
+  "corpus.parquet": 2236,
+  "crosslingual_eval.csv": 40,
+  "handwritten_queries.csv": 3,
+  "oob_queries.csv": 80,
+  "test_queries.csv": 264
+}
