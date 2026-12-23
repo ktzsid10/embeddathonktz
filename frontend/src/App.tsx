@@ -17,7 +17,7 @@ type Tab = "console" | "arena" | "waterfall" | "nebula" | "ops";
 
 const PRESETS = [
   "गेहूं में पीला रतुआ रोग",
-  "cotton leaf curl whitefly spray dosage",
+  "whitefly control in cotton",
   "asked for plant protection",
   "dragon fruit export subsidy",
 ];
@@ -189,8 +189,8 @@ export default function App() {
                 placeholder="Enter farmer query in Hindi, English, or Indic script..."
               />
               <select value={provider} onChange={(e) => setProvider(e.target.value)}>
-                <option value="ollama_bge_m3">ollama_bge_m3 (default)</option>
-                <option value="ollama_qwen3">ollama_qwen3 (1024d)</option>
+                <option value="ollama_bge_m3">bge-m3 (default)</option>
+                <option value="ollama_qwen3">qwen3-embed</option>
               </select>
               <button className="primary" onClick={() => execute()} disabled={loading}>
                 {loading ? "Running..." : "Retrieve"}

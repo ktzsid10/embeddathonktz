@@ -6,7 +6,7 @@ from src.api import app
 OUT = Path("frontend/public/demo")
 PRESETS = [
     "\u0917\u0947\u0939\u0942\u0902 \u092e\u0947\u0902 \u092a\u0940\u0932\u093e \u0930\u0924\u0941\u0906 \u0930\u094b\u0917",
-    "cotton leaf curl whitefly spray dosage",
+    "whitefly control in cotton",
     "asked for plant protection",
     "dragon fruit export subsidy",
 ]
@@ -22,7 +22,7 @@ def main():
                 print(f"Search [{p}]: {q[:35]}", flush=True)
                 r = c.post("/search", json={"query": q, "provider": p, "top_k": 5})
                 r.raise_for_status()
-                snap["search"][p][q] = r.json()
+                d = r.json(); snap["search"][p][q] = d; print("  ->", "ABSTAIN" if d["abstain"] else "ACCEPT", round(d["top1_dense_cosine"], 4), "/", d["active_floor"], flush=True)
             print(f"Load sim [{p}]...", flush=True)
             lr = c.post("/simulate/load", json={"requests": 24, "provider": p, "use_cache": True})
             lr.raise_for_status()
