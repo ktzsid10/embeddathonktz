@@ -1,4 +1,5 @@
 const API_BASE = (import.meta.env.VITE_API_BASE_URL ?? "").replace(/\/+$/, "");
+const ADMIN_KEY = (import.meta.env.VITE_ADMIN_API_KEY ?? "").trim();
 
 export interface AdviseRequest {
   query: string;
@@ -41,9 +42,11 @@ export interface MemoryStats {
   en_pivots: number;
 }
 
-async function req<T>(path: string, init?: RequestInit): Promise<T> {
+async function req<T>(path: string, init?: RequestInit & { admin?: boolean }): Promise<T> {
+  const adminHeaders: Record<string, string> =
+    init?.admin && ADMIN_KEY ? { "X-API-Key": ADMIN_KEY } : {};
   const res = await fetch(`${API_BASE}${path}`, {
-    headers: { "Content-Type": "application/json", ...(init?.headers ?? {}) },
+    headers: { "Content-Type": "application/json", ...adminHeaders, ...(init?.headers ?? {}) },
     ...init,
   });
   if (!res.ok) {
@@ -59,15 +62,16 @@ export const postAdvise = (body: AdviseRequest) =>
   });
 
 export const fetchTickets = async (limit = 20): Promise<EscalationTicket[]> =>
-  (await req<{ tickets: EscalationTicket[] }>(`/v2/tickets?limit=${limit}`)).tickets;
+  (await req<{ tickets: EscalationTicket[] }>(`/v2/tickets?limit=${limit}`, { admin: true })).tickets;
 
 export const replyTicket = (ticketId: number, answer: string) =>
   req<{ resolved: number; pivot: string }>(`/v2/tickets/${ticketId}/reply`, {
+    admin: true,
     method: "POST",
     body: JSON.stringify({ answer }),
   });
 
 export const revokeVerified = (ticketId: number) =>
-  req<{ revoked: number }>(`/v2/verified/${ticketId}`, { method: "DELETE" });
+  req<{ revoked: number }>(`/v2/verified/${ticketId}`, { method: "DELETE", admin: true });
 
 export const fetchStats = () => req<MemoryStats>("/v2/stats");

@@ -500,3 +500,13 @@ button.primary:disabled {
   padding: 6px 0;
   border-bottom: 1px solid var(--border);
 }
+
+@media (max-width: 768px) {
+  .controls {
+    grid-template-columns: 1fr 1fr;
+  }
+  .controls input,
+  .controls select {
+    grid-column: 1 / -1;
+  }
+}
