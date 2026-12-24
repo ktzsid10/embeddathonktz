@@ -50,63 +50,57 @@ export function AgronomistQueueV2({ onMutated }: { onMutated?: () => void }) {
   }
 
   return (
-    <section className="space-y-4 rounded-2xl border border-black/10 bg-[#FAF7F6] p-5">
-      <div className="flex items-center justify-between">
-        <h2 className="text-lg font-semibold">Agronomist Queue</h2>
-        <button
-          onClick={() => void reload()}
-          className="rounded-lg border border-black/15 px-3 py-1 text-xs hover:bg-black/5"
-        >
+    <section className="v2-queue">
+      <div className="v2-queue-head">
+        <h2 style={{ margin: 0 }}>Agronomist Queue</h2>
+        <button className="preset" onClick={() => void reload()}>
           Refresh
         </button>
       </div>
 
       {stats && (
-        <div className="grid grid-cols-5 gap-2 text-center text-xs">
+        <div className="v2-stats-grid">
           {(["open", "resolved", "revoked", "indexed", "en_pivots"] as const).map((k) => (
-            <div key={k} className="rounded-xl bg-rose-100/70 p-2">
-              <div className="text-base font-semibold">{stats[k]}</div>
-              <div className="text-neutral-600">{k}</div>
+            <div key={k} className="v2-stat-box">
+              <div className="v2-stat-val">{stats[k]}</div>
+              <div className="v2-stat-lbl">{k}</div>
             </div>
           ))}
         </div>
       )}
 
-      <div className="space-y-3">
+      <div className="cards">
         {tickets.map((t) => (
-          <div key={t.id} className="space-y-2 rounded-xl border border-black/10 bg-white/70 p-3">
-            <div className="flex items-center justify-between text-xs text-neutral-600">
-              <span className="font-mono font-semibold text-black">#{t.id} · {t.lang}</span>
+          <div key={t.id} className="card v2-ticket">
+            <div className="meta">
+              <strong>#{t.id} · {t.lang}</strong>
               <span>{t.reason} (cos={t.cos.toFixed(2)})</span>
             </div>
-            <p className="text-sm font-medium">{t.query}</p>
-            <div className="flex gap-2">
+            <div className="v2-ticket-q">{t.query}</div>
+            <div className="v2-reply-row">
               <input
                 value={drafts[t.id] ?? ""}
                 onChange={(e) => setDrafts((d) => ({ ...d, [t.id]: e.target.value }))}
                 placeholder="Verified agronomist answer..."
-                className="flex-1 rounded-lg border border-black/15 bg-white px-3 py-1.5 text-sm"
               />
               <button
+                className="primary"
                 disabled={busyId === t.id}
                 onClick={() => void handleReply(t.id)}
-                className="rounded-lg bg-[#D9F950] px-3 py-1.5 text-sm font-medium text-black disabled:opacity-50"
               >
                 Reply & Index
               </button>
               <button
+                className="preset"
                 disabled={busyId === t.id}
                 onClick={() => void handleRevoke(t.id)}
-                className="rounded-lg border border-rose-300 px-2.5 py-1.5 text-xs text-rose-800 disabled:opacity-50"
               >
                 Revoke
               </button>
             </div>
           </div>
         ))}
-        {tickets.length === 0 && (
-          <p className="text-sm text-neutral-600">No open escalations.</p>
-        )}
+        {tickets.length === 0 && <div className="meta">No open escalations.</div>}
       </div>
     </section>
   );

@@ -1,6 +1,6 @@
-const API_BASE = (import.meta.env.VITE_API_BASE ?? "").replace(/\/$/, "");
+const API_BASE = (import.meta.env.VITE_API_BASE_URL ?? "").replace(/\/+$/, "");
 
-export interface AdvisePayload {
+export interface AdviseRequest {
   query: string;
   lang_hint?: string;
   lat?: number;
@@ -9,29 +9,28 @@ export interface AdvisePayload {
 
 export interface AdviseResponse {
   status: "verified" | "kcc" | "abstain";
-  lang: string;
   answer: string;
+  lang: string;
   cos: number;
-  ticket_id?: number;
+  pivot?: string;
   crop?: string;
   state?: string;
-  pivot?: string;
-  reasons?: string;
-  cautions?: string[];
-  weather?: string | null;
+  ticket_id?: number;
   active_floor?: number;
+  cautions?: string[];
+  weather?: string;
+  reasons?: string;
 }
 
 export interface EscalationTicket {
   id: number;
-  created_at: number;
-  farmer_chat_id: number;
-  lang: string;
   query: string;
+  lang: string;
   reason: string;
   cos: number;
-  status: "open" | "resolved" | "revoked";
-  answer: string | null;
+  status: string;
+  answer?: string;
+  created_at?: string;
 }
 
 export interface MemoryStats {
@@ -48,13 +47,16 @@ async function req<T>(path: string, init?: RequestInit): Promise<T> {
     ...init,
   });
   if (!res.ok) {
-    throw new Error(`${res.status} ${await res.text()}`);
+    throw new Error(`HTTP ${res.status}: ${await res.text()}`);
   }
-  return res.json() as Promise<T>;
+  return (await res.json()) as T;
 }
 
-export const postAdvise = (body: AdvisePayload) =>
-  req<AdviseResponse>("/v2/advise", { method: "POST", body: JSON.stringify(body) });
+export const postAdvise = (body: AdviseRequest) =>
+  req<AdviseResponse>("/v2/advise", {
+    method: "POST",
+    body: JSON.stringify(body),
+  });
 
 export const fetchTickets = async (limit = 20): Promise<EscalationTicket[]> =>
   (await req<{ tickets: EscalationTicket[] }>(`/v2/tickets?limit=${limit}`)).tickets;
