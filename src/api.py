@@ -154,3 +154,6 @@ async def search_multimodal(file: UploadFile = File(...)):
         "embedding_dim": len(res.embeddings[0].values),
         "embed_ms": round((time.perf_counter() - t0) * 1000.0, 1),
     }
+
+from src.advisory_router import router as advisory_router
+app.include_router(advisory_router)
